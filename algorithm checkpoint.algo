@@ -1,0 +1,26 @@
+ALGORITHM Sentence_Reader
+VAR
+    sentence:STRING;
+    los:INTEGER=0;
+    now:INTEGER=1;
+    nov:INTEGER=0;
+BEGIN
+    read(sentence);
+    WHILE (sentence[los] != ".") DO
+        IF (sentence[los] = " ") THEN
+            now:= now + 1;
+        END_IF
+        
+        IF (sentence[los] = "a" OR sentence[los] = "e" OR sentence[los] = "i" OR sentence[los] = "o" OR sentence[los] = "u") THEN
+            nov:= nov + 1;
+        END_IF
+
+        los:= los + 1;
+    END_WHILE
+
+    los:= los + 1;
+    write("the number of words is ", now);
+    write("the length of the sentence is ", los);
+    write("the number of vowel sounds is", nov);
+     
+END
